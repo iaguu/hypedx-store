@@ -96,36 +96,42 @@
 
     <div class="hundred">
     <div id="colares">
-            <h1>Colares</h1>
-            <div class="products-label">
-
-
-
-            <?php
-                $query = "SELECT * FROM produtos WHERE preco < 150 ORDER BY id DESC";
-                $run = $mysqli->query($query);
-                $row = mysqli_num_rows($run);    
-
-                while ($produto = $run->fetch_array()):
+    <h1>Colares</h1>
+    <div class="products-label">
+        <!-- Início da seção de produtos -->
+        <?php
+            // Consulta SQL para selecionar produtos com preço menor que 150, ordenados por ID em ordem decrescente
+            $query = "SELECT * FROM produtos WHERE preco < 150 ORDER BY id DESC";
+            $run = $mysqli->query($query); // Executa a consulta
+            $row = mysqli_num_rows($run); // Obtém o número de linhas retornadas
+            
+            // Loop para exibir cada produto retornado pela consulta
+            while ($produto = $run->fetch_array()):
                 
+                // Separar as imagens do produto em um array
                 $imgs = explode(",", $produto['imagem']);
-
-            ?>
-<a href="https://hypedx.com.br/produto/<?php echo $produto['href'] ;?>">       
-     <div class="product-label">
+        ?>
+        <!-- Link para o produto -->
+        <a href="https://hypedx.com.br/produto/<?php echo $produto['href'] ;?>">
+            <!-- Div de cada produto -->
+            <div class="product-label">
+                <!-- Imagem do produto -->
                 <img src="https://hpdx.hypedx.com.br/assets/images/products/<?php echo $imgs[0]; ?>" alt="">
+                <!-- Nome do produto -->
                 <h2><?php echo $produto['nome']; ?></h2>
+                <!-- Descrição principal do produto -->
                 <h4><?php echo $produto['descricao_principal']; ?></h4>
+                <!-- Preço do produto -->
                 <p>R$<?php echo $produto['preco']; ?>,00</p>
             </div>
+        </a>
+        <?php 
+            endwhile; // Fim do loop
+        ?>
+        <!-- Fim da seção de produtos -->
+    </div>
+</div>
 
-            <?php 
-            endwhile;
-            ?>
-
-            </div>
-</a>
-        </div>
         <div id="colares">
             <h1>Colares</h1>
             <div class="products-label">
